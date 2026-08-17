@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Shri Satyam Property Brokers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-building"></i>
+        Shri Satyam <span>Properties</span>
+      </a>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div style="height: 80px;"></div>
+
+  <section class="container">
+    <div class="section-header">
+      <h2>Get In Touch</h2>
+      <p>We are ready to assist you with all your real estate needs.</p>
+    </div>
+
+    <div class="features-grid" style="align-items: stretch;">
+      
+      <!-- Contact Info -->
+      <div style="background-color: var(--primary-color); color: var(--surface-color); padding: var(--spacing-xl); border-radius: var(--radius-lg);">
+        <h3 style="color: var(--surface-color); font-size: 1.5rem; margin-bottom: var(--spacing-lg);">Contact Information</h3>
+        
+        <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+          <i class="fa-solid fa-location-dot" style="color: var(--accent-color); font-size: 1.5rem; margin-top: 4px;"></i>
+          <div>
+            <strong style="display: block; margin-bottom: var(--spacing-xs);">Our Office</strong>
+            Shop No. 52, 1st Floor<br>
+            Berasia Rd, Bhagat Singh Chouraha<br>
+            Murli Nagar, Karond<br>
+            Bhopal, Madhya Pradesh 462038
+          </div>
+        </div>
+        
+        <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+          <i class="fa-solid fa-phone" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+          <div>
+            <strong style="display: block; margin-bottom: var(--spacing-xs);">Phone Number</strong>
+            <a href="tel:09893400781" style="color: var(--surface-color); font-size: 1.25rem;">098934 00781</a>
+          </div>
+        </div>
+        
+        <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+          <i class="fa-solid fa-clock" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+          <div>
+            <strong style="display: block; margin-bottom: var(--spacing-xs);">Business Hours</strong>
+            Open until 10:00 PM
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div style="background-color: var(--surface-color); padding: var(--spacing-xl); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+        <h3 style="font-size: 1.5rem; margin-bottom: var(--spacing-lg);">Send us a Message</h3>
+        <form class="enquiry-form" style="grid-template-columns: 1fr;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" class="form-control" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+            <div class="form-group">
+              <label>Looking For</label>
+              <select class="form-control">
+                <option>Buy</option>
+                <option>Sell</option>
+                <option>Rent</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Property Type</label>
+              <select class="form-control">
+                <option>Residential</option>
+                <option>Commercial</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea class="form-control" rows="4" placeholder="Tell us what you need..."></textarea>
+          </div>
+          <div class="form-group" style="margin-top: var(--spacing-sm);">
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Shri Satyam Property Brokers.</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
