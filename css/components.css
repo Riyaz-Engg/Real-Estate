@@ -479,6 +479,21 @@
   .enquiry-form {
     grid-template-columns: 1fr;
   }
+
+  .contact-form-card {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    justify-self: center;
+  }
+
+  .contact-form-card .enquiry-form {
+    width: 100%;
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr !important;
+  }
   
   .cta-banner h2 {
     font-size: 2rem;

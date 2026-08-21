@@ -150,6 +150,11 @@ section {
   .mobile-menu-btn {
     display: block;
   }
+
+  .site-header.scrolled .nav-container {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+  }
   
   .footer-grid {
     grid-template-columns: 1fr;
