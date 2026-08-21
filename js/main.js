@@ -68,4 +68,39 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1500);
     });
   });
+
+  // Property listing filters
+  const propertyFilterForm = document.querySelector('.property-filter-form');
+
+  if (propertyFilterForm) {
+    const statusFilter = propertyFilterForm.querySelector('#property-status');
+    const typeFilter = propertyFilterForm.querySelector('#property-type');
+    const locationFilter = propertyFilterForm.querySelector('#property-location');
+    const propertyCards = document.querySelectorAll('.property-card');
+    const normalizeText = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+    const filterProperties = () => {
+      const status = statusFilter.value;
+      const type = typeFilter.value;
+      const location = normalizeText(locationFilter.value);
+
+      propertyCards.forEach(card => {
+        const matchesStatus = status === 'any' || card.dataset.status === status;
+        const matchesType = type === 'any' || card.dataset.type === type;
+        const cardLocation = normalizeText(card.querySelector('.property-location').textContent);
+        const matchesLocation = !location || cardLocation.includes(location);
+
+        card.hidden = !(matchesStatus && matchesType && matchesLocation);
+      });
+    };
+
+    propertyFilterForm.addEventListener('submit', event => {
+      event.preventDefault();
+      filterProperties();
+    });
+
+    locationFilter.addEventListener('input', filterProperties);
+    statusFilter.addEventListener('change', filterProperties);
+    typeFilter.addEventListener('change', filterProperties);
+  }
 });
