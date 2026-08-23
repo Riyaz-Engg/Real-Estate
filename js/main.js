@@ -44,28 +44,22 @@ document.addEventListener('DOMContentLoaded', () => {
   forms.forEach(form => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      // Simulate form submission
-      const btn = form.querySelector('button[type="submit"]');
-      const originalText = btn.innerHTML;
-      
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-      btn.disabled = true;
-      
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-        btn.classList.remove('btn-primary');
-        btn.classList.add('btn-accent');
-        
-        // Reset form
-        form.reset();
-        
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-          btn.classList.add('btn-primary');
-          btn.classList.remove('btn-accent');
-          btn.disabled = false;
-        }, 3000);
-      }, 1500);
+      const formData = Array.from(form.querySelectorAll('input, select, textarea'))
+        .filter(field => field.value.trim())
+        .map(field => {
+          const label = field.id
+            ? form.querySelector(`label[for="${field.id}"]`)
+            : field.closest('.form-group')?.querySelector('label');
+          const fieldName = label?.textContent.trim() || field.placeholder || field.name || 'Enquiry';
+
+          return `${fieldName}: ${field.value.trim()}`;
+        });
+
+      const message = `New enquiry from Shri Satyam Property Brokers:\n\n${formData.join('\n')}`;
+      const whatsappUrl = `https://wa.me/918347066085?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      form.reset();
     });
   });
 
